@@ -5,6 +5,11 @@ const connectDB = require("./db/connection"); //import the DB connection
 const jwt = require("jsonwebtoken");
 const secret = process.env.JWT_SECRET;
 
+if (!secret) {
+   console.error("JWT_SECRET is not defined!");
+   process.exit(1); // stop server if secret missing
+}
+
 // Set the port for the server to listen on
 // If process.env.PORT is defined , use it; otherwise default to 3001
 const PORT = process.env.PORT || 3001;
@@ -39,6 +44,7 @@ app.get("/api/protected", (req, res) => {
       // The decoded object will contain the original payload ({ data: { _id, ... } })
       const { data } = jwt.verify(token, secret, { maxAge: "2h" });
       req.user = data; // Attach user data to the request object
+      return res.json({ message: "You are authorized", user: req.user });
    } catch {
       return res.status(401).json({ message: "Invalid token!" });
    }

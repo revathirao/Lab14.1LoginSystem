@@ -1,5 +1,5 @@
 const express = require("express");
-const User = require("//");
+const User = require("../models/User");
 const jwt = require("jsonwebtoken");
 const secret = process.env.JWT_SECRET;
 const expiration = "2h";
@@ -60,3 +60,5 @@ router.post("/login", async (req, res) => {
       res.status(500).json({ error: err.message });
    }
 });
+
+module.exports = router;
