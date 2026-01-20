@@ -10,7 +10,7 @@ const secret = process.env.JWT_SECRET;
 const PORT = process.env.PORT || 3001;
 
 // Import the movie routes defined in routes/movieRoutes.js
-const bookRoutes = require("./routes/bookRoutes");
+const userRoutes = require("./routes/userRoutes");
 
 // Middleware to parse incoming JSON request bodies
 // This allows us to access req.body for POST/PUT requests
