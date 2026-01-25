@@ -3,7 +3,7 @@ const express = require("express"); // Import the Express library,which is used 
 const app = express(); // Create an instance of an Express application.`app` will be used to define routes, middleware, and start the server
 const connectDB = require("./db/connection"); //import the DB connection
 const jwt = require("jsonwebtoken"); // Import jsonwebtoken library for creating and verifying JWT tokens
-
+const userRoutes = require("./routes/userRoutes"); // Import the user routes defined in routes/userRoutes.js
 // Get the JWT secret key from environment variables
 // This secret is used to sign and verify JWTs
 const secret = process.env.JWT_SECRET;
@@ -19,13 +19,10 @@ if (!secret) {
 // If process.env.PORT is defined , use it; otherwise default to 3001
 const PORT = process.env.PORT || 3001;
 
-// Import the user routes defined in routes/userRoutes.js
-const userRoutes = require("./routes/userRoutes");
-
 // Middleware to parse incoming JSON request bodies
 // This allows us to access req.body for POST/PUT requests
 app.use(express.json());
-app.use(express.urlencoded());
+app.use(express.urlencoded({ extended: true }));
 
 // Connect to database
 connectDB();
